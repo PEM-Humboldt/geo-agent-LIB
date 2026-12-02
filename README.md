@@ -78,8 +78,7 @@ en cada paso, está en [docs/04-instalacion-local.md](docs/04-instalacion-local.
 
 ## Documentación
 
-Se recomienda leerla en orden. La pregunta *"¿cuánta cobertura natural hay en
-Antioquia?"* se usa como ejemplo a lo largo de los documentos.
+Se recomienda leerla en orden.
 
 | # | Documento | Responde a |
 |---|---|---|
@@ -99,6 +98,7 @@ geo-agent-LIB/
 ├── index.html            ← página: carga el core de geo-agent desde CDN (versión fijada)
 ├── layers-input.json     ← capas del mapa, URL del MCP, modelos LLM, vista inicial
 ├── system-prompt.md      ← instrucciones del agente: dominio, reglas, estilo
+├── coberturas-stac.json  ← colección STAC de Coberturas (servida por la misma app)
 ├── docs/                 ← documentación (ver la tabla de arriba)
 ├── k8s/                  ← manifiestos de Kubernetes (heredados de la plantilla, sin adaptar)
 ├── .github/workflows/    ← despliegue a GitHub Pages

@@ -147,7 +147,8 @@ Deben aparecer `list_local_datasets`, `query`, `compute_area`, etc.
 
 ## 5. Conectar la app al servidor
 
-En `geo-agent-LIB/layers-input.json`:
+En `geo-agent-LIB/layers-input.json`, verificar que `mcp_url` apunte al
+servidor local (ya viene así en el repositorio):
 
 ```json
 "mcp_url": "http://localhost:8001/mcp",
@@ -164,7 +165,7 @@ python -m http.server 8000
 ```
 
 Se debe servir la carpeta **raíz** del repositorio, porque la app carga
-`layers-input.json` y `system-prompt.md` desde ahí. Abrir `index.html` con
+`layers-input.json`, `system-prompt.md` y `coberturas-stac.json` desde ahí. Abrir `index.html` con
 doble clic (`file://`) no funciona.
 
 Abrir <http://localhost:8000>.
