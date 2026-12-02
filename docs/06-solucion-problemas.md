@@ -36,7 +36,7 @@ ven ahí.
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
-| Tools remotas fallan; en consola `MCP connect failed` | Servidor MCP apagado o `mcp_url` incorrecta | Levantar `python -m geoagent_mcp` y revisar `mcp_url` |
+| Tools remotas fallan; en consola `MCP connect failed` | Servidor MCP apagado o `mcp_url` incorrecta | Levantar `python server.py` y revisar `mcp_url` |
 | `list_local_datasets` responde "No hay archivos .parquet" | `data/` vacío o `DATA_DIR` apunta a otra carpeta | Revisar la línea `DATA_DIR:` al arrancar el servidor |
 | Habla de datasets de EE. UU. (PAD-US, CalEnviroScreen…) | `mcp_url` apunta al servidor público de boettiger-lab, o falta | Verificar que `mcp_url` apunte al servidor local |
 | Indica que los datos de Biodiversidad en cifras no están disponibles | El servidor arrancó sin `PG_DSN` | Configurar `.env` ([04](04-instalacion-local.md#opcional-base-postgres-biodiversidad-en-cifras)) |
@@ -59,7 +59,7 @@ Si un error se repite con varios modelos, conviene agregar una regla concreta a
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
-| `ModuleNotFoundError: No module named 'geoagent_mcp'` (o `duckdb`, `mcp`…) | El ambiente no está activado | `conda activate geoagent` (o `source .venv/bin/activate`) |
+| `ModuleNotFoundError: No module named 'duckdb'` (o `mcp`, `uvicorn`…) | El ambiente no está activado | `conda activate geoagent` (o `source .venv/bin/activate`) |
 | Falla al importar después de un `git pull` | Cambiaron las dependencias | `conda env update -f environment.yml --prune` o `pip install -r requirements.txt` |
 | `gdalinfo: command not found` | Falta GDAL (solo para rasters) | Usar el ambiente conda, o `sudo apt install gdal-bin` |
 

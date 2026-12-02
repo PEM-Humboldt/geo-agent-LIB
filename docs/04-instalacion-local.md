@@ -58,7 +58,6 @@ cd local-mcp-server
 python3 -m venv .venv
 source .venv/bin/activate             # Windows: .venv\Scripts\activate
 pip install -r requirements.txt       # versiones exactas probadas
-pip install -e . --no-deps            # el servidor, en modo editable
 sudo apt install gdal-bin             # GDAL aparte (solo para rasters)
 ```
 
@@ -68,8 +67,7 @@ Todos los comandos siguientes asumen el ambiente activado (la terminal muestra
 **Verificación:**
 
 ```bash
-python -c "import geoagent_mcp, duckdb; print('ok', duckdb.__version__)"
-pytest -q          # → 7 passed
+python -c "import duckdb, mcp; print('ok', duckdb.__version__)"
 ```
 
 ## 3. Generar los datos
@@ -94,7 +92,7 @@ y salida `coberturas_h8.parquet`); puede tardar horas a escala nacional.
 
 ### 3b. Departamentos (vector → H3)
 
-Ubicar el GeoJSON de departamentos en `data_raw/` y convertirlo con la misma
+Ubicar el GeoJSON de departamentos en `data_raw/` (crear la carpeta; git la ignora) y convertirlo con la misma
 resolución que las coberturas, para poder cruzarlos:
 
 ```bash
@@ -121,7 +119,7 @@ Más opciones (humedales, páramos, datos continuos, archivos locales) en el
 ## 4. Levantar el servidor MCP
 
 ```bash
-python -m geoagent_mcp
+python server.py
 ```
 
 ```
@@ -205,7 +203,7 @@ PostgreSQL/PostGIS. Para habilitarla, en `local-mcp-server/`:
 cp .env.example .env
 # editar .env y definir:
 # PG_DSN=postgresql://<usuario_solo_lectura>:<contraseña>@<host>:<puerto>/<base>
-python -m geoagent_mcp
+python server.py
 # → Postgres: conectado, N tablas/vistas legibles
 ```
 

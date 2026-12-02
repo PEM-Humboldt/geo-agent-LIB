@@ -63,7 +63,7 @@ cd local-mcp-server
 conda env create -f environment.yml    # una sola vez (incluye GDAL)
 conda activate geoagent
 # generar o copiar los datasets en data/ (ver docs/04-instalacion-local.md, paso 3)
-python -m geoagent_mcp                 # → http://127.0.0.1:8001/mcp
+python server.py                       # → http://127.0.0.1:8001/mcp
 
 # 2. La app (terminal 2)
 git clone https://github.com/PEM-Humboldt/geo-agent-LIB.git

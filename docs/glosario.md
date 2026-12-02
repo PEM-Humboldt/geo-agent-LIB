@@ -11,7 +11,7 @@
 | **CORS** | Mecanismo del navegador que exige que un servidor autorice peticiones desde otra dirección (otro puerto cuenta). | Servidor MCP |
 | **DuckDB** | Base de datos analítica que consulta archivos parquet directamente, sin importarlos. | local-mcp-server |
 | **ETL** | *Extract, Transform, Load*: preparar datos. Aquí, convertir rasters y vectores a parquet H3. | `local-mcp-server/etl/` |
-| **FastMCP** | Parte de la librería oficial de Python para escribir servidores MCP. | `geoagent_mcp/server.py` |
+| **FastMCP** | Parte de la librería oficial de Python para escribir servidores MCP. | `server.py` (local-mcp-server) |
 | **geo-agent** | Librería de boettiger-lab que aporta el mapa, el chat y el agente. | CDN |
 | **geo-agent-LIB** | La app de este repositorio: la configuración de geo-agent para Colombia. | Este repo |
 | **H3** | Sistema de Uber que divide el planeta en hexágonos jerárquicos (resoluciones 0–15). | Datos SQL |

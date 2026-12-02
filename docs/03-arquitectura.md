@@ -134,7 +134,7 @@ guarda con `register_hex_tiles` y el mapa lo descarga por HTTP desde
 | A qué servidor MCP se conecta la app | `layers-input.json` → `mcp_url` | geo-agent-LIB |
 | La versión de la librería | `index.html` | geo-agent-LIB |
 | Qué datasets se pueden consultar por SQL | `data/*.parquet` (generados con `etl/`) | local-mcp-server |
-| Qué tools existen y qué hacen | `geoagent_mcp/tools/` | local-mcp-server |
+| Qué tools existen y qué hacen | `tools.py` | local-mcp-server |
 | Notas sobre la base Postgres | `pg-guide.md` | local-mcp-server |
 | El mapa, el chat o el ciclo del agente | `app/*.js` | geo-agent (upstream) |
 
