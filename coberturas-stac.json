@@ -1,0 +1,31 @@
+{
+    "id": "Coberturas",
+    "type": "Collection",
+    "stac_version": "1.0.0",
+    "title": "Serie temporal del grado de conservacion o transformacion de ecosistemas en Colombia",
+    "description": "Serie temporal del grado de conservacion o transformacion de ecosistemas en Colombia. El valor 1 indica cobertura natural, el valor 2 indica cobertura secundaria y el valor 3 indica cobertura transformada.",
+    "license": "other",
+    "extent": {
+        "spatial": {
+            "bbox": [[-79.007575969, -4.22888682086784, -66.843325969, 12.4583631791322]]
+        },
+        "temporal": {
+            "interval": [["2020-01-01T00:00:00Z", "2020-12-31T00:00:00Z"]]
+        }
+    },
+    "assets": {
+        "2020": {
+            "href": "https://staccatalog.blob.core.windows.net/cog-test/Coberturas/CLC_clases_2020.tif",
+            "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+            "title": "Coberturas 2020",
+            "roles": ["data"],
+            "raster:bands": [
+                {
+                    "data_type": "float32",
+                    "spatial_resolution": 0.000249999999999999
+                }
+            ]
+        }
+    },
+    "links": []
+}
