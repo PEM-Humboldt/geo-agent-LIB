@@ -37,10 +37,10 @@ flowchart LR
     STAC[("Catálogo STAC<br/>capas visuales")]
 
     U <--> CORE
-    APP -->|configura| CORE
-    CORE <-->|razonamiento| LLM
+    APP -->|Configura| CORE
+    CORE <-->|Razonamiento| LLM
     CORE <-->|MCP: consultas| MCP
-    CORE -->|capas del mapa| STAC
+    CORE -->|Capas del mapa| STAC
 ```
 
 | Pieza | Qué aporta | Dónde vive |
@@ -68,6 +68,8 @@ python server.py                       # → http://127.0.0.1:8001/mcp
 # 2. La app (terminal 2)
 git clone https://github.com/PEM-Humboldt/geo-agent-LIB.git
 cd geo-agent-LIB
+# editar layers-input.json: reemplazar <direccion.stac> en "catalog" por la
+# dirección del catálogo STAC (ver docs/04-instalacion-local.md, paso 5)
 conda activate geoagent
 python -m http.server 8000             # → http://localhost:8000
 ```
