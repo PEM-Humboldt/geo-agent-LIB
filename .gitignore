@@ -1,0 +1,18 @@
+# --- Secretos: NUNCA se suben al repositorio ---
+api_keys.txt
+*.key
+.env
+.env.*
+!.env.example
+
+# --- Pruebas locales ---
+# Symlink a ../geo-agent/app para probar cambios del core sin pasar por el CDN.
+# Ver index.html: nunca debe quedar apuntando aquí en un commit.
+_core-app-test
+
+# --- Sistema / editores ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
