@@ -1,19 +1,15 @@
 # 4. Instalación local
 
-## 0. Requisitos
+## Requisitos
 
-| Requisito | Para qué | Cómo comprobarlo |
-|---|---|---|
-| [Miniconda](https://docs.conda.io/en/latest/miniconda.html) / [Miniforge](https://github.com/conda-forge/miniforge) (recomendado) **o** Python ≥ 3.11 | Crear el ambiente aislado del proyecto | `conda --version` o `python3 --version` |
-| Git | Clonar los repositorios | `git --version` |
-| GDAL ≥ 3.8 | Convertir rasters a H3 (solo el paso 3a). Con conda viene incluido | `gdalinfo --version` |
-| API key de [OpenRouter](https://openrouter.ai/keys) | Acceso al modelo de lenguaje | Se crea en la web de OpenRouter |
-| Navegador moderno | Usar la app | — |
+| Requisito | Para qué |
+|---|---|
+| [Miniconda](https://docs.conda.io/en/latest/miniconda.html) / [Miniforge](https://github.com/conda-forge/miniforge) (recomendado) **o** Python ≥ 3.11 | Crear el ambiente aislado del proyecto | 
+| Git | Clonar los repositorios | 
+| GDAL ≥ 3.8 | Convertir rasters a H3 (solo el paso 3a). Con conda viene incluido | 
+| API key de [OpenRouter](https://openrouter.ai/keys) (ver [7.1](#71-crear-la-api-key-en-openrouter)) | Acceso al modelo de lenguaje | 
 
-La API key se guarda solo en el navegador (`localStorage`), nunca en el
-repositorio ni en un servidor. Los modelos `:free` de OpenRouter tienen límites
-estrictos y no todos soportan *tool-calling*; para un uso continuo se
-recomienda cargar créditos.
+La API key se guarda solo en el navegador (`localStorage`), nunca en el repositorio ni en un servidor. Los modelos `:free` de OpenRouter tienen límites estrictos y no todos soportan *tool-calling*; para un uso continuo se recomienda cargar créditos.
 
 ## 1. Clonar los dos repositorios
 
@@ -33,9 +29,7 @@ geo-agent-completo/
 
 ## 2. Crear el ambiente e instalar el servidor MCP
 
-Se usa **un solo ambiente, `geoagent`, para los dos repositorios**: el servidor
-MCP y la app (que solo necesita Python para `http.server`). No se recomienda
-instalar nada en el ambiente `base` de conda ni con el `pip` del sistema.
+Se usa **un solo ambiente, `geoagent`, para los dos repositorios**: el servidor MCP y la app (que solo necesita Python para `http.server`). No se recomienda instalar nada en el ambiente `base` de conda ni con el `pip` del sistema.
 
 ### Opción A — conda (recomendada)
 
@@ -81,11 +75,13 @@ Empezar con resolución h6: tarda pocos minutos y basta para probar.
 
 ```bash
 python etl/tif_to_h3_parquet.py \
-    --stac-item http://172.191.168.255:8082/collections/Coberturas/items/2020 \
+    --stac-item http://<direccion.stac>/collections/Coberturas/items/2020 \
     --output data/coberturas_h6.parquet \
     --resolution 6 \
     --labels "1=Natural,2=Secundaria,3=Transformada"
 ```
+
+Reemplace `<direccion.stac>` por la dirección del catálogo STAC del Instituto (ver [paso 5](#5-conectar-la-app-al-catálogo-stac-y-al-servidor-mcp)).
 
 Para el análisis definitivo, usar h8 (`--resolution 8 --parent-resolutions "6,0"`
 y salida `coberturas_h8.parquet`); puede tardar horas a escala nacional.
@@ -143,13 +139,24 @@ curl -s -X POST http://localhost:8001/mcp \
 
 Deben aparecer `list_local_datasets`, `query`, `compute_area`, etc.
 
-## 5. Conectar la app al servidor
+## 5. Conectar la app al catálogo STAC y al servidor MCP
 
-En `geo-agent-LIB/layers-input.json`, verificar que `mcp_url` apunte al
-servidor local (ya viene así en el repositorio):
+En `geo-agent-LIB/layers-input.json` hay que revisar dos campos:
 
 ```json
+"catalog": "http://<direccion.stac>/",
 "mcp_url": "http://localhost:8001/mcp",
+```
+
+- **`catalog`: hay que reemplazarlo.** La dirección del catálogo STAC no se guarda en el repositorio. En su lugar hay un marcador, `<direccion.stac>`. Cámbielo por la URL real del catálogo STAC del Instituto, que debe pedirle al equipo responsable de la infraestructura. Mientras tenga el marcador, **la app no carga**, porque siempre descarga el catálogo al arrancar.
+- **`mcp_url`:** ya apunta al servidor local, no hay que cambiarlo.
+
+> No haga *commit* de `layers-input.json` con la dirección real del catálogo. Antes de subir otros cambios de ese archivo, vuelva a dejar el marcador `<direccion.stac>`.
+
+Para comprobar que la dirección responde (debe devolver un JSON):
+
+```bash
+curl -s http://<direccion.stac>/ | head -c 300
 ```
 
 ## 6. Levantar la app
@@ -163,8 +170,7 @@ python -m http.server 8000
 ```
 
 Se debe servir la carpeta **raíz** del repositorio, porque la app carga
-`layers-input.json`, `system-prompt.md` y `coberturas-stac.json` desde ahí. Abrir `index.html` con
-doble clic (`file://`) no funciona.
+`layers-input.json`, `system-prompt.md` y `coberturas-stac.json` desde ahí. 
 
 Abrir <http://localhost:8000>.
 
@@ -173,6 +179,48 @@ la consola del navegador (F12) aparecen `[main] MCP URL: http://localhost:8001/m
 y `[main] Catalog loaded`.
 
 ## 7. Configurar el modelo
+
+### 7.1 Crear la API key en OpenRouter
+
+[OpenRouter](https://openrouter.ai) da acceso a muchos modelos (GPT, Gemini, Llama, Qwen…) con una sola API key. La app le envía las preguntas al modelo con esa clave.
+
+1. Crear una cuenta o iniciar sesión en <https://openrouter.ai> (con correo, Google o GitHub).
+2. Ir a la página de claves: <https://openrouter.ai/settings/keys>.
+3. Pulsar **Create API Key** y completar:
+   - **Name**: un nombre para identificarla, por ejemplo `geo-agent-local`.
+   - **Credit limit**: el gasto máximo de esa clave. **Se recomienda poner siempre un límite** (por ejemplo, unos pocos dólares). Si no lo tiene y la clave se filtra, o el agente entra en un ciclo de llamadas, puede gastar todo el saldo de la cuenta.
+4. Copiar la clave **de inmediato** y guardarla en un lugar seguro, como un gestor de contraseñas. Empieza por `sk-or-v1-`. Si se pierde, no se recupera: se crea una nueva.
+
+**Créditos y modelos gratuitos.** Los modelos con sufijo `:free` no consumen saldo, pero tienen límites:
+
+| Créditos comprados (en total) | Peticiones a modelos `:free` |
+|---|---|
+| Menos de 10 USD | 50 por día |
+| 10 USD o más | 1000 por día |
+
+Además, el límite es de 20 peticiones por minuto en cualquier caso. Cada pregunta al agente suele usar entre 3 y 6 peticiones (una por cada paso del ciclo, ver [03 — Arquitectura](03-arquitectura.md)), así que 50 por día alcanzan para pocas pruebas. Los créditos se compran en <https://openrouter.ai/settings/credits>.
+
+### 7.2 Opcional: usar la clave de un proveedor (BYOK de OpenRouter)
+
+Si el equipo ya tiene una cuenta con un proveedor de modelos (OpenAI, Anthropic, Google, Azure, AWS Bedrock, Google Vertex…), puede conectar esa clave a OpenRouter. Así, el consumo de los modelos de ese proveedor se cobra en la cuenta del proveedor, con sus propios contratos, límites y políticas de datos, en lugar de descontarse del saldo de OpenRouter.
+
+
+**Qué cambia y qué no:**
+
+- **La app no cambia.** Se sigue usando la API key de OpenRouter de la sección 7.1, el mismo endpoint y los mismos IDs de modelo de `layers-input.json`. OpenRouter decide internamente usar la clave del proveedor.
+- **Solo aplica a los modelos de ese proveedor.** Una clave de Google se usa para `google/gemini-2.5-flash`, pero no para `qwen/qwen3-235b-a22b`, que sigue cobrándose con créditos de OpenRouter.
+- **OpenRouter cobra un recargo** del 5 % de lo que costaría el mismo modelo en OpenRouter. Se descuenta del saldo de OpenRouter, así que la cuenta necesita créditos. Cada plan incluye un volumen mensual sin recargo: ver <https://openrouter.ai/pricing>.
+
+**Pasos:**
+
+1. Crear la clave en la consola del proveedor. Para Azure, Bedrock y Vertex no basta una clave simple: se necesita una configuración en JSON (recurso, región o cuenta de servicio). El formato está en la [documentación de BYOK](https://openrouter.ai/docs/use-cases/byok).
+2. En OpenRouter, ir a **BYOK** (<https://openrouter.ai/integrations>), elegir el proveedor y agregar la clave.
+3. En la tarjeta de la clave, revisar:
+   - **This key applies to**: a qué modelos se aplica. Por defecto, a todos los modelos del proveedor.
+   - **Shared capacity fallback**: qué pasa si la clave falla o llega a su límite. Por defecto, OpenRouter usa su propia capacidad y **cobra en créditos de OpenRouter**. Si todo el consumo debe ir a la cuenta del proveedor, elegir una opción *"Never use shared capacity…"*. En ese caso, cuando la clave falle, la petición falla.
+4. Hacer una pregunta en geo-agent con un modelo de ese proveedor. Luego, en **Activity** de OpenRouter, revisar que la petición se atendió con la clave propia: en los metadatos de la petición aparece `provider_responses`. Un error 429 indica que se alcanzó el límite de la cuenta del proveedor.
+
+### 7.3 Ingresar la clave en la app
 
 1. En el panel del chat, abrir ⚙️ **Configuración**.
 2. Pegar la API key de OpenRouter. El endpoint por defecto ya es

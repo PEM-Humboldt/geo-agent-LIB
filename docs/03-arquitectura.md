@@ -4,15 +4,29 @@
 
 ```mermaid
 flowchart TD
-    subgraph Client["Navegador — geo-agent-LIB (configuración) + geo-agent (librería, vía CDN)"]
+    subgraph Client["Navegador"]
         direction TB
-        UI[Chat UI] --> Agent["Agente<br/>ciclo LLM + tools"]
-        Agent --> Registry[Registro de tools]
-        Registry -->|tools locales| MapTools["Tools del mapa<br/>show_layer, set_style, list_datasets, get_schema…"]
-        Registry -->|tools remotas| MCPClient[Cliente MCP]
-        MapTools --> Map[MapLibre GL]
-        Catalog[Catálogo de datasets] --> Map
-        Catalog --> MapTools
+        subgraph LIB["geo-agent-LIB — configuración (este repositorio)"]
+            direction LR
+            Index["index.html<br/>fija la versión de la librería"]
+            Layers["layers-input.json<br/>capas · mcp_url · modelos · vista"]
+            Prompt["system-prompt.md<br/>reglas del agente"]
+        end
+        subgraph GA["geo-agent — librería (código JavaScript, vía CDN)"]
+            direction TB
+            UI[Chat UI] --> Agent["Agente<br/>ciclo LLM + tools"]
+            Agent --> Registry[Registro de tools]
+            Registry -->|tools locales| MapTools["Tools del mapa<br/>show_layer, set_style, list_datasets, get_schema…"]
+            Registry -->|tools remotas| MCPClient[Cliente MCP]
+            MapTools --> Map[MapLibre GL]
+            Catalog[Catálogo de datasets] --> Map
+            Catalog --> MapTools
+        end
+        Index -.->|carga| GA
+        Layers -.->|capas| Catalog
+        Layers -.->|modelos| Agent
+        Layers -.->|mcp_url| MCPClient
+        Prompt -.->|instrucciones| Agent
     end
 
     LLM[["LLM externo<br/>OpenRouter u otro endpoint compatible con OpenAI<br/>(API key del usuario)"]]
@@ -118,15 +132,11 @@ Puntos a tener en cuenta:
    conjunto de hexágonos `h8` de Antioquia y se cuentan los hexágonos de
    cobertura que caen en ese conjunto.
 
-Si la pregunta pide **ver** algo (*"mostrar las coberturas"*), el agente usa la
-tool local `show_layer` y el mapa pide las imágenes a TiTiler, sin pasar por el
-servidor MCP. Si pide ver un resultado SQL como hexágonos, el servidor lo
-guarda con `register_hex_tiles` y el mapa lo descarga por HTTP desde
-`/tiles/<hash>.geojson`.
+Si la pregunta pide **ver** algo (*"mostrar las coberturas"*), el agente usa la tool local `show_layer` y el mapa pide las imágenes a TiTiler, sin pasar por el servidor MCP. Si pide ver un resultado SQL como hexágonos, el servidor lo guarda con `register_hex_tiles` y el mapa lo descarga por HTTP desde `/tiles/<hash>.geojson`.
 
 ## Dónde vive cada cosa
 
-| Para cambiar… | Archivo | Repositorio |
+| Funciones | Archivo | Repositorio |
 |---|---|---|
 | Qué capas aparecen en el mapa y cómo se ven | `layers-input.json` → `collections` | geo-agent-LIB |
 | Cómo se comporta el agente, qué reglas sigue | `system-prompt.md` | geo-agent-LIB |

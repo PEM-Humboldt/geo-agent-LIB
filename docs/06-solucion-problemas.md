@@ -9,6 +9,7 @@ ven ahí.
 | Síntoma | Causa probable | Solución |
 |---|---|---|
 | Página en blanco, error de `main.js` en consola | Se abrió `index.html` con doble clic (`file://`) | Servir la carpeta: `python -m http.server 8000` |
+| Se queda cargando; en consola aparece `<direccion.stac>` en la URL que falla | No se reemplazó el marcador de `catalog` en `layers-input.json` | Poner la dirección real del catálogo STAC ([04 — paso 5](04-instalacion-local.md#5-conectar-la-app-al-catálogo-stac-y-al-servidor-mcp)) |
 | Se queda cargando; en consola `Failed to fetch` hacia la URL de `catalog` | El catálogo STAC raíz no responde (la app siempre lo descarga) | Verificar la URL de `catalog` con `curl`; revisar VPN o red |
 | En consola: `Mixed Content … requested an insecure resource` | Página servida por HTTPS que pide algo por HTTP (catálogo, MCP) | Al publicar, todas las URLs deben ser HTTPS |
 | En consola: `Failed to find a valid digest in the 'integrity' attribute` | Se editó a mano una etiqueta `<script>` con hash de integridad | Restaurar `index.html` (`git restore index.html`) |

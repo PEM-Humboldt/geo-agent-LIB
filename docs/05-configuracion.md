@@ -18,18 +18,18 @@ documenta lo que usa esta app.
 
 | Campo | Qué hace y qué valores acepta |
 |---|---|
-| `catalog` | Raíz del catálogo STAC. **Se descarga siempre al arrancar**; si falla, la app no carga. **Valores:** URL (texto) del `catalog.json` raíz, p. ej. `"https://…/stac/catalog.json"`. Debe ser HTTPS si la app se publica. |
+| `catalog` | Raíz del catálogo STAC. **Se descarga siempre al arrancar**; si falla, la app no carga. **Valores:** URL (texto) del `catalog.json` raíz, p. ej. `"https://…/stac/catalog.json"`. Debe ser HTTPS si la app se publica. **En el repositorio va el marcador `"http://<direccion.stac>/"`**: la dirección real no se guarda en el repositorio. Hay que reemplazarlo localmente (ver [04 — paso 5](04-instalacion-local.md#5-conectar-la-app-al-catálogo-stac-y-al-servidor-mcp)) y no hacer *commit* con la dirección real. |
 | `titiler_url` | Servicio que convierte los COG en imágenes del mapa; debe poder leer la URL de cada COG. **Valores:** URL (texto) de un servidor TiTiler. Si se omite: `"https://titiler.nrp-nautilus.io"`. |
 | `mcp_url` | Servidor MCP al que se conecta el agente. **Valores:** URL (texto) del endpoint `/mcp`, p. ej. `"http://localhost:8001/mcp"` (local) o `"https://…/mcp"` (publicado). Si se omite, se usa el servidor público de boettiger-lab (sin los datos de este proyecto). |
 | `auto_approve` | Si las tools remotas se ejecutan sin pedir permiso. **Valores:** `true` (default) — se ejecutan solas · `false` — el chat pide aprobación para cada una (útil para depurar). |
 | `max_tool_calls` | Cada cuántas llamadas remotas el agente se detiene a pedir confirmación para continuar. **Valores:** número entero; default `15`; `0` lo desactiva. |
-| `view` | Vista inicial del mapa. **Valores:** objeto con `center: [longitud, latitud]` (números; Colombia ≈ `[-75, 4]`), `zoom` (número; ~4 país, ~7 departamento, ~11 municipio) y, opcionales, `pitch` (inclinación en grados, default `0`), `bearing` (rotación en grados, default `0`) y `globe` (`true`/`false`, default `false`). |
 | `geocoder` | Buscador de lugares. **Valores:** objeto con `provider`: `"nominatim"` (default, OpenStreetMap, sin clave) · `"photon"` (OpenStreetMap/Komoot, sin clave) · `"maptiler"` (requiere `maptiler_key`); `search_box`: `true` muestra la caja de búsqueda en el mapa, `false` (default) la oculta; opcional `endpoint` (URL de un servidor propio). |
 | `geolocate` | Ubicación del dispositivo. **Valores:** objeto con `button` (`true`/`false`: botón "mi ubicación") y `agent_tool` (`true`/`false`: el agente puede pedir la ubicación). `true` a secas equivale a `{"button": true}`. |
 | `sidebar` | Dónde va el chat. **Valores:** objeto con `enabled`: `true` — panel lateral · `false` (default) — ventana flotante; `chat_title`: texto del título del panel. |
+| `view` | Vista inicial del mapa. **Valores:** objeto con `center: [longitud, latitud]` (números; Colombia ≈ `[-75, 4]`), `zoom` (número; ~4 país, ~7 departamento, ~11 municipio) y, opcionales, `pitch` (inclinación en grados, default `0`), `bearing` (rotación en grados, default `0`) y `globe` (`true`/`false`, default `false`). |
+| `llm` | Modelos de lenguaje ofrecidos. **Valores:** objeto; ver [Modelos de lenguaje](#modelos-de-lenguaje-llm). |
 | `welcome` | Mensaje inicial del chat. **Valores:** objeto con `message` (texto) y `examples` (lista de textos; cada uno es un botón que envía esa pregunta). Conviene que los ejemplos sean preguntas que la app sí puede responder con los datos cargados. |
 | `links` | Enlaces en el encabezado y el pie del chat. **Valores:** objeto con `github` (URL), `docs` (URL) y `carbon` (`true`/`false`: enlace al tablero de energía de la infraestructura NRP de boettiger-lab). Cualquiera se puede omitir. |
-| `llm` | Modelos de lenguaje ofrecidos. **Valores:** objeto; ver [Modelos de lenguaje](#modelos-de-lenguaje-llm). |
 | `collections` | Capas del mapa. **Valores:** lista de colecciones; ver [Capas](#capas-collections). |
 
 ### Modelos de lenguaje (`llm`)
@@ -37,8 +37,8 @@ documenta lo que usa esta app.
 ```json
 "llm": {
     "user_provided": true,
-    "default_endpoint": "https://openrouter.ai/api/v1/",
     "transcription_model": { "value": "gemma" },
+    "default_endpoint": "https://openrouter.ai/api/v1/",
     "models": [
         { "value": "qwen/qwen3-235b-a22b", "label": "Qwen3 235B (créditos)" },
         { "value": "google/gemini-2.5-flash", "label": "Gemini Flash (créditos)" }
@@ -49,10 +49,10 @@ documenta lo que usa esta app.
 | Campo | Qué hace |
 |---|---|
 | `user_provided` | `true`: cada persona ingresa su propia API key en ⚙️ **Configuración** del chat (modo *BYOK*). La clave se guarda solo en su navegador. |
+| `transcription_model` | Modelo para dictar por voz. Si se omite, no aparece el botón de micrófono. |
 | `default_endpoint` | API compatible con OpenAI a la que se envían las peticiones. |
 | `models[].value` | ID exacto del modelo en el proveedor (en OpenRouter, el que aparece en la página del modelo). |
 | `models[].label` | Nombre que aparece en el selector. |
-| `transcription_model` | Modelo para dictar por voz. Si se omite, no aparece el botón de micrófono. |
 
 Criterios para elegir modelos:
 
