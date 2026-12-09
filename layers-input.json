@@ -1,5 +1,5 @@
 {
-    "catalog": "http://172.191.168.255:8082/",
+    "catalog": "http://<direccion.stac>/",
     "titiler_url": "https://titiler.nrp-nautilus.io",
     "mcp_url": "http://localhost:8001/mcp",
     "auto_approve": true,
