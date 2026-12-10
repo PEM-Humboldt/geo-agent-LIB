@@ -53,10 +53,10 @@ en `server.py`. La mayoría de los cambios se hacen en `tools.py`.
 | Cambio | Qué más se debe revisar |
 |---|---|
 | Agregar una tool | `system-prompt.md` (geo-agent-LIB), si el agente debe saber cuándo usarla · tabla de tools en [02-que-es-mcp](02-que-es-mcp.md#el-servidor-local-mcp-server) |
-| Renombrar o eliminar una tool | `system-prompt.md` (LIB), que menciona tools por nombre · documentación |
+| Renombrar o eliminar una tool | `system-prompt.md` (geo-agent-LIB), que menciona tools por nombre · documentación |
 | Cambiar parámetros o salida de una tool | `system-prompt.md` (geo-agent-LIB), si describe cómo usarla |
 | `query`, su parámetro `sql_query`, `get_stac_details` o los campos que devuelve `register_hex_tiles` | **No se deben cambiar**: la librería geo-agent los llama por nombre. Hacerlo rompe `get_schema`, `filter_by_query` o `add_hex_tile_layer` en el navegador |
-| Agregar un dataset a `data/` | Nombre que empiece por el ID de la colección STAC · `system-prompt.md` (LIB), si tiene particularidades · `welcome.examples` en `layers-input.json` (LIB) · reiniciar el servidor |
+| Agregar un dataset a `data/` | Nombre que empiece por el ID de la colección STAC · `system-prompt.md` (geo-agent-LIB), si tiene particularidades · `welcome.examples` en `layers-input.json` (geo-agent-LIB) · reiniciar el servidor |
 | Renombrar o eliminar un dataset | `system-prompt.md` (geo-agent-LIB) menciona por nombre `coberturas_h6`, `coberturas_antioquia_h8` y `departamentos_h8` |
 | Cambiar columnas o etiquetas de un dataset (p. ej. `dpto_cnmbr`, las clases de `class_label`) | `system-prompt.md` (geo-agent-LIB), que menciona `dpto_cnmbr`, `QUINDIO` y Natural/Secundaria/Transformada · `legend_classes` en `layers-input.json` (geo-agent-LIB) |
 | Cambiar puerto, host o ruta `/mcp` | `mcp_url` en `layers-input.json` (geo-agent-LIB) · `PUBLIC_URL` en el servidor |
