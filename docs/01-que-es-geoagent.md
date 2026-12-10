@@ -27,7 +27,7 @@ flowchart LR
     L -->|"ya tiene la respuesta"| R["Respuesta"]
 ```
 
-El **LLM no ejecuta nada**: solo pide una tool, con un nombre y unos parámetros. El programa del navegador la ejecuta: las tools del mapa directamente, y las de datos enviándolas al servidor MCP. Luego le devuelve el resultado al LLM, que decide el siguiente paso, hasta que puede responder. Así las cifras se calculan sobre los datos en lugar de salir de la "memoria" del modelo. El [system-prompt.md](system-prompt.md)le indica al agente que siempre las obtenga de las tools.
+El **LLM no ejecuta nada**: solo pide una tool, con un nombre y unos parámetros. El programa del navegador la ejecuta: las tools del mapa directamente, y las de datos enviándolas al servidor MCP. Luego le devuelve el resultado al LLM, que decide el siguiente paso, hasta que puede responder. Así las cifras se calculan sobre los datos en lugar de salir de la "memoria" del modelo. El [system-prompt.md](../system-prompt.md) le indica al agente que siempre las obtenga de las tools.
 
 ## Las dos clases de tools
 
